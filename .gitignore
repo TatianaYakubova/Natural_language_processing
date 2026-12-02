@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter / Colab
+.virtual_documents/
+*.log
+
+# Данные (если они большие — не коммитим в Git)
+data/
+*.csv
+*.zip
+
+# Системные
+.DS_Store
+Thumbs.db
