@@ -2,6 +2,9 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1NKdYPLHv9HhevB8SxHM8k4Ch0qqIVCkq?usp=sharing)
 
+# Ссылка на датасет sentiment_dataset.csv — 
+ https://disk.yandex.ru/d/QTkQ2T3OV_MEDQ
+ 
 ## О проекте
 
 Учебный проект по бинарной классификации отзывов на русском языке.  
