@@ -13,6 +13,7 @@ dependencies = [
     "torch==2.15.0",
     "httpx==0.28.1",
     "python-telegram-bot==22.8",
+    "python-dotenv>=1.2.4",
 ]
 
 # Версия torch без CUDA (для машины без GPU). Для GPU удалите этот блок:

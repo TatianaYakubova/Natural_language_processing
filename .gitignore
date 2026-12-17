@@ -18,3 +18,7 @@ data/
 # Системные
 .DS_Store
 Thumbs.db
+.env
+
+# IDE
+.vscode/

@@ -1,8 +1,17 @@
 import os
 
 import httpx
+from dotenv import load_dotenv
 from telegram import Update
-from telegram.ext import Application, ContextTypes, MessageHandler, filters
+from telegram.ext import (
+    Application,
+    CommandHandler,
+    ContextTypes,
+    MessageHandler,
+    filters,
+)
+
+load_dotenv()
 
 TOKEN = os.environ.get("BOT_TOKEN")
 SERVER = os.environ.get("SERVER_URL", "http://localhost:8000")
@@ -64,7 +73,9 @@ HELP = (
 
 
 async def start_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(f"Привет! Я определяю тональность отзывов.\n\n{HELP}")
+    await update.message.reply_text(
+        f"Привет! Я определяю тональность отзывов.\n\n{HELP}"
+    )
 
 
 async def help_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -73,12 +84,13 @@ async def help_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 def main():
     app = Application.builder().token(TOKEN).build()
-    app.add_handler(MessageHandler(filters.COMMAND_START, start_handler))
-    app.add_handler(MessageHandler(filters.COMMAND_HELP, help_handler))
+    app.add_handler(CommandHandler("start", start_handler))
+    app.add_handler(CommandHandler("help", help_handler))
     app.add_handler(MessageHandler(filters.VOICE, voice_handler))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, text_handler))
     app.run_polling()
 
 
 if __name__ == "__main__":
+    print('The bot has been initialized.')
     main()
